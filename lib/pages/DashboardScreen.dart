@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'LoginScreen.dart';
 import 'about_us_page.dart';
@@ -16,7 +17,6 @@ class DashboardScreen extends StatefulWidget {
 
 class _DashboardScreenState extends State<DashboardScreen> {
   int _hoveredIndex = -1;
-  int _hoveredQuickIndex = -1;
   int _selectedIndex = 0;
 
   List<Map<String, dynamic>> _submittedData = [];
@@ -36,7 +36,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       backgroundColor: const Color(0xFFF5F6FA),
       body: Row(
         children: [
-          // SIDEBAR
+          // SIDEBAR Ni HA
           Container(
             width: isSmallScreen ? 200 : 250,
             decoration: const BoxDecoration(
@@ -61,13 +61,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ),
                 const SizedBox(height: 30),
 
-                // MENU ITEMS
+                // MENU LIST
                 Expanded(
                   child: ListView.builder(
                     itemCount: _menuItems.length,
                     itemBuilder: (context, index) {
                       final isSelected = _selectedIndex == index;
                       final isHovered = _hoveredIndex == index;
+
                       return MouseRegion(
                         onEnter: (_) => setState(() => _hoveredIndex = index),
                         onExit: (_) => setState(() => _hoveredIndex = -1),
@@ -75,16 +76,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           duration: const Duration(milliseconds: 200),
                           margin: const EdgeInsets.symmetric(
                             vertical: 4,
-                            horizontal: 8,
+                            horizontal: 12,
                           ),
                           decoration: BoxDecoration(
                             color:
                                 isSelected
-                                    ? Colors.white.withOpacity(0.15)
+                                    ? Colors.white.withOpacity(0.18)
                                     : isHovered
-                                    ? Colors.white.withOpacity(0.07)
+                                    ? Colors.white.withOpacity(0.10)
                                     : Colors.transparent,
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                           child: ListTile(
                             leading: Icon(
@@ -102,109 +103,75 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     },
                   ),
                 ),
-
-                // PROFILE SECTION ABOVE SIGN OUT
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 20,
-                    horizontal: 12,
-                  ),
-                  child: Column(
-                    children: [
-                      const CircleAvatar(
-                        radius: 35,
-                        backgroundColor: Colors.white,
-                        child: Icon(
-                          Icons.person,
-                          size: 40,
-                          color: Color(0xFF1565C0),
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      Text(
-                        widget.name,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 5),
-                      Text(
-                        widget.email,
-                        style: const TextStyle(
-                          color: Colors.white70,
-                          fontSize: 13,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
-                  ),
-                ),
-
-                // SIGN OUT BUTTON NI HA!!!
-                Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: ElevatedButton.icon(
-                    onPressed: () {
-                      Navigator.pushAndRemoveUntil(
-                        context,
-                        MaterialPageRoute(builder: (_) => const LoginScreen()),
-                        (route) => false,
-                      );
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      foregroundColor: const Color(0xFF1565C0),
-                      minimumSize: const Size.fromHeight(45),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                    icon: const Icon(Icons.logout),
-                    label: const Text("Sign Out"),
-                  ),
-                ),
               ],
             ),
           ),
 
-          // THE MAIN CONTENT SA DASHBOARD
           Expanded(
             child: Column(
               children: [
+                // TOP HEADER
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 30,
-                    vertical: 20,
+                    vertical: 18,
                   ),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
-                        blurRadius: 8,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
+                  color: Colors.white,
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        _menuItems[_selectedIndex],
-                        style: const TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF1565C0),
+                      Row(
+                        children: [
+                          const CircleAvatar(
+                            radius: 22,
+                            backgroundColor: Color(0xFF1565C0),
+                            child: Icon(
+                              Icons.person,
+                              size: 26,
+                              color: Colors.white,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Text(
+                            "Hello ${widget.name} 👋🏼",
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.black87,
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      // Sign Out
+                      ElevatedButton(
+                        onPressed: () {
+                          Navigator.pushAndRemoveUntil(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const LoginScreen(),
+                            ),
+                            (route) => false,
+                          );
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF1565C0),
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 20,
+                            vertical: 12,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
                         ),
+                        child: const Text("Sign Out"),
                       ),
                     ],
                   ),
                 ),
 
-                // CONTENT AREA
+                // Side Bar
                 Expanded(
                   child: Center(
                     child:
@@ -224,9 +191,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               submittedData: _submittedData,
                               onUpdateData: (updatedList) {
                                 setState(() {
-                                  _submittedData
-                                    ..clear()
-                                    ..addAll(updatedList);
+                                  _submittedData = updatedList;
                                 });
                               },
                             )
@@ -241,6 +206,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
+  // Icons for sidebar
   IconData _getMenuIcon(int index) {
     switch (index) {
       case 0:
@@ -256,147 +222,146 @@ class _DashboardScreenState extends State<DashboardScreen> {
     }
   }
 
-  Widget _buildDashboardContent() {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        double cardWidth =
-            constraints.maxWidth < 800
-                ? constraints.maxWidth / 2.4
-                : constraints.maxWidth / 3.5;
+  //  DASHBOARD CONTENT
 
-        return SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
+  Widget _buildDashboardContent() {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          const SizedBox(height: 20),
+
+          const Text(
+            "Welcome to Energy Management System",
+            style: TextStyle(
+              fontSize: 28,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF1565C0),
+            ),
+          ),
+          const SizedBox(height: 5),
+
+          const Text(
+            "Monitor and manage energy data efficiently.",
+            style: TextStyle(fontSize: 15, color: Colors.black54),
+          ),
+
+          const SizedBox(height: 25),
+
+          const Text(
+            "Dashboard",
+            style: TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+              color: Colors.black87,
+            ),
+          ),
+
+          const SizedBox(height: 20),
+
+          Wrap(
+            spacing: 18,
+            runSpacing: 18,
             children: [
-              const Icon(Icons.bolt, color: Color(0xFF1565C0), size: 70),
-              const SizedBox(height: 16),
-              const Text(
-                "Welcome to Energy Management System",
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 28,
-                  color: Colors.black87,
-                  letterSpacing: 0.5,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 10),
-              const Text(
-                "Monitor and manage energy data efficiently.",
-                style: TextStyle(color: Colors.black54, fontSize: 16),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 40),
-              const Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  "QUICK ACCESS",
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 1,
-                    fontSize: 18,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 25),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 20,
-                runSpacing: 20,
-                children: [
-                  _buildQuickAccessCard(
-                    0,
-                    Icons.add_chart_rounded,
-                    "New Data Input",
-                    "Input new readings",
-                    () => setState(() => _selectedIndex = 1),
-                    cardWidth,
-                  ),
-                  _buildQuickAccessCard(
-                    1,
-                    Icons.bar_chart_outlined,
-                    "View Data",
-                    "Check stored records",
-                    () => setState(() => _selectedIndex = 2),
-                    cardWidth,
-                  ),
-                  _buildQuickAccessCard(
-                    2,
-                    Icons.info_outline,
-                    "About Us",
-                    "Learn more about us",
-                    () => setState(() => _selectedIndex = 3),
-                    cardWidth,
-                  ),
-                ],
-              ),
+              _glassKpiCard("230 V", "Voltage"),
+              _glassKpiCard("1.8 A", "Current"),
+              _glassKpiCard("420 W", "Power"),
+              _glassKpiCard("27 °C", "Temperature"),
+              _glassKpiCard("61 %", "Humidity"),
             ],
           ),
-        );
-      },
+
+          const SizedBox(height: 35),
+
+          // VOLTAGE CHART
+          _glassChartContainer(
+            title: "⚡ Voltage Over Time",
+            child: SizedBox(height: 250, child: Placeholder()),
+          ),
+
+          const SizedBox(height: 30),
+
+          // TEMPERATURE CHART
+          _glassChartContainer(
+            title: "🌡 Temperature Over Time",
+            child: SizedBox(height: 250, child: Placeholder()),
+          ),
+
+          const SizedBox(height: 40),
+        ],
+      ),
     );
   }
 
-  Widget _buildQuickAccessCard(
-    int index,
-    IconData icon,
-    String title,
-    String subtitle,
-    VoidCallback onTap,
-    double width,
-  ) {
-    final bool isHovered = _hoveredQuickIndex == index;
-
-    return MouseRegion(
-      onEnter: (_) => setState(() => _hoveredQuickIndex = index),
-      onExit: (_) => setState(() => _hoveredQuickIndex = -1),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        transform:
-            isHovered ? (Matrix4.identity()..scale(1.05)) : Matrix4.identity(),
-        curve: Curves.easeOut,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
-          child: Container(
-            width: width,
-            height: 150,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                  color:
-                      isHovered
-                          ? Colors.blueAccent.withOpacity(0.3)
-                          : Colors.black.withOpacity(0.08),
-                  blurRadius: isHovered ? 20 : 10,
-                  offset: const Offset(0, 6),
-                ),
-              ],
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(icon, color: const Color(0xFF1565C0), size: 40),
-                const SizedBox(height: 12),
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  subtitle,
-                  style: const TextStyle(color: Colors.black54, fontSize: 13),
-                ),
-              ],
+  Widget _glassKpiCard(String value, String label) {
+    return Container(
+      width: 200,
+      padding: const EdgeInsets.symmetric(vertical: 22),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.6),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: Colors.white.withOpacity(0.3)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.07),
+            blurRadius: 12,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            value,
+            style: const TextStyle(
+              fontSize: 28,
+              fontWeight: FontWeight.bold,
+              color: Colors.black87,
             ),
           ),
-        ),
+          const SizedBox(height: 6),
+          Text(
+            label,
+            style: const TextStyle(fontSize: 14, color: Colors.black54),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // GLASSY CHART CONTAINER
+  Widget _glassChartContainer({required String title, required Widget child}) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.7),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.white.withOpacity(0.3)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.08),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF1565C0),
+            ),
+          ),
+          const SizedBox(height: 15),
+          child,
+        ],
       ),
     );
   }

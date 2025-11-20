@@ -78,7 +78,7 @@ class AboutUsPage extends StatelessWidget {
                     title: "Our Team",
                     icon: Icons.people_alt_rounded,
                     description:
-                        "Our dedicated team of backend (Mr. Pako), frontend (Ms. Macbeth), Database (Ms.Bonnakid) and assistant (Mr. Seth) work together to build this system that both user-friendly and powerful. "
+                        "Our dedicated team of backend (Mr. Pako), frontend (Ms. Macbeth) and assistant (Ms.Bonnakid & Mr. Seth) work together to build this system that both user-friendly and powerful. "
                         "This is for our Finals Project fo this Semester",
                     isMobile: isMobile,
                   ),

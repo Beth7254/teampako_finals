@@ -10,29 +10,50 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final TextEditingController _fullNameController = TextEditingController();
-  final TextEditingController _usernameController = TextEditingController();
+  final TextEditingController _usernameController = TextEditingController(
+    text: 'teampako',
+  ); // Pre-filled username
   final TextEditingController _passwordController = TextEditingController();
 
   bool _isPasswordVisible = false;
 
+  void _showAutoCloseDialog(String message) {
+    showDialog(
+      context: context,
+      builder:
+          (context) => AlertDialog(
+            title: const Text('Login Error'),
+            content: Text(message),
+          ),
+    );
+
+    Future.delayed(const Duration(seconds: 2), () {
+      if (Navigator.canPop(context)) {
+        Navigator.pop(context);
+      }
+    });
+  }
+
   void _login() {
-    String name = _fullNameController.text.trim();
     String username = _usernameController.text.trim();
     String password = _passwordController.text.trim();
 
-    if (name.isEmpty || username.isEmpty || password.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Please fill in all fields.")),
-      );
+    if (username.isEmpty || password.isEmpty) {
+      _showAutoCloseDialog("Please enter username and password.");
       return;
     }
 
-    // Navigate to Dashboard (mock)
+    if (username != 'teampako' || password != 'HelloPako') {
+      _showAutoCloseDialog("Invalid username or password.");
+      return;
+    }
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
-        builder: (context) => DashboardScreen(name: name, email: username),
+        builder:
+            (context) =>
+                const DashboardScreen(name: 'Team Pako', email: 'teampako'),
       ),
     );
   }
@@ -62,7 +83,6 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // HEADER (Blue gradient)
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.symmetric(
@@ -80,7 +100,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                   child: const Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Text(
                         "ENERGY MANAGEMENT SYSTEM",
@@ -95,24 +114,17 @@ class _LoginScreenState extends State<LoginScreen> {
                       Text(
                         "Ignite Efficiency • Power Sustainability",
                         textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.white70,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                        ),
+                        style: TextStyle(color: Colors.white70, fontSize: 14),
                       ),
                     ],
                   ),
                 ),
-
-                // FORM CONTENT
                 Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 28,
                     vertical: 35,
                   ),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       const Text(
                         "Log In to Continue",
@@ -126,19 +138,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       const SizedBox(height: 25),
 
                       TextField(
-                        controller: _fullNameController,
-                        decoration: InputDecoration(
-                          prefixIcon: const Icon(Icons.person_outline),
-                          labelText: "Full Name",
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 20),
-
-                      TextField(
                         controller: _usernameController,
+                        readOnly: true,
                         decoration: InputDecoration(
                           prefixIcon: const Icon(Icons.account_circle_outlined),
                           labelText: "Username",
@@ -172,7 +173,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                       ),
-
                       const SizedBox(height: 25),
 
                       SizedBox(
@@ -184,7 +184,6 @@ class _LoginScreenState extends State<LoginScreen> {
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            elevation: 3,
                           ),
                           onPressed: _login,
                           child: const Text(
@@ -199,7 +198,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
 
                       const SizedBox(height: 15),
-
                       Align(
                         alignment: Alignment.centerRight,
                         child: TextButton(
@@ -221,7 +219,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                       ),
-
                       const SizedBox(height: 10),
                       Text(
                         "© 2025 EnerManSys. All Rights Reserved",
